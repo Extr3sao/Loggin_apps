@@ -1,0 +1,81 @@
+╔════════════════════════════════════════════════════════════╗
+║         GICAR Login Tester - Paquet Portable               ║
+╚════════════════════════════════════════════════════════════╝
+
+📋 INSTRUCCIONS D'INSTAL·LACIÓ
+═══════════════════════════════════════════════════════════
+
+1️⃣  PRIMERA EXECUCIÓ (només una vegada):
+   
+   a) Fes doble clic a: INSTALAR.bat
+   b) Segueix les instruccions a pantalla
+   c) Espera que s'instal·lin les dependències (2-5 minuts)
+   
+   ⚠️  IMPORTANT: Necessites connexió a internet!
+
+2️⃣  EXECUCIONS POSTERIORS:
+   
+   Fes doble clic a: EXECUTAR.bat
+   
+   L'aplicació s'obrirà automàticament al navegador.
+
+═══════════════════════════════════════════════════════════
+
+📁 CONTINGUT DEL PAQUET
+═══════════════════════════════════════════════════════════
+
+INSTALAR.bat          → Script d'instal·lació (executar primer)
+EXECUTAR.bat          → Llançador de l'aplicació
+LLEGEIX-ME.txt        → Aquest fitxer
+requirements.txt      → Llista de dependències
+streamlit_app.py      → Aplicació principal
+views/                → Vistes de l'aplicació
+services/             → Serveis
+repositories/         → Repositoris
+.env.example          → Plantilla de configuració
+
+═══════════════════════════════════════════════════════════
+
+⚙️  CONFIGURACIÓ (OPCIONAL)
+═══════════════════════════════════════════════════════════
+
+1. Copia .env.example i renombra'l a .env
+2. Edita .env amb les teves credencials:
+   - GEMINI_API_KEY=la_teva_api_key
+   - TEST_USER=usuari_de_prova
+   - TEST_PASSWORD=contrasenya_de_prova
+
+═══════════════════════════════════════════════════════════
+
+❓ SOLUCIÓ DE PROBLEMES
+═══════════════════════════════════════════════════════════
+
+❌ "Python no trobat"
+   → Executa INSTALAR.bat
+
+❌ "Error instal·lant dependències"
+   → Comprova la connexió a internet
+   → Torna a executar INSTALAR.bat
+
+❌ L'aplicació no s'obre
+   → Comprova que el port 8501 no estigui en ús
+   → Tanca altres aplicacions Streamlit
+
+═══════════════════════════════════════════════════════════
+
+📊 REQUISITS DEL SISTEMA
+═══════════════════════════════════════════════════════════
+
+✓ Windows 10 o superior
+✓ 4 GB RAM (mínim)
+✓ 2 GB espai lliure al disc
+✓ Connexió a internet (primera instal·lació)
+
+═══════════════════════════════════════════════════════════
+
+📞 SUPORT
+═══════════════════════════════════════════════════════════
+
+Per problemes o preguntes, consulta la documentació del projecte.
+
+═══════════════════════════════════════════════════════════

@@ -1,0 +1,68 @@
+strategies:
+- name: Ometre Portals XTEC
+  match_conditions:
+  - type: content_contains
+    value: xtec
+  - type: url_contains
+    value: xtec.cat
+  actions:
+  - type: skip
+    message: Detectada pàgina d'autenticació XTEC (estratègia declarativa).
+- name: TriaEducativa (popup)
+  match_logic: OR
+  match_conditions:
+  - type: url_contains
+    value: triaeducativa
+  - type: url_contains
+    value: queestudiar
+  actions:
+  - type: click_if_visible
+    selector: button:has-text("Accepta-les totes")
+    timeout: 5000
+  - type: click_if_visible
+    selector: button:has-text("Acceptar todas")
+    timeout: 5000
+  - type: click_if_visible
+    selector: button:has-text("Acceptar")
+    timeout: 5000
+  - type: click_if_visible
+    selector: '#ppms_cm_agree-to-all'
+    timeout: 5000
+  - type: click_if_visible
+    selector: '#onetrust-accept-btn-handler'
+    timeout: 5000
+  - type: click_if_visible
+    selector: .cc-btn.cc-accept
+    timeout: 5000
+  - type: skip
+    message: Pàgina informativa sense login GICAR (TriaEducativa).
+- name: Flux SAML/SSO Genèric
+  match_logic: AND
+  match_conditions:
+  - type: url_contains
+    value: sso.exemple.com
+  actions:
+  - type: click_if_visible
+    selector: '#cookie-accept-button'
+    timeout: 3000
+  - type: wait_for_selector
+    selector: '#username'
+    timeout: 10000
+  - type: fill
+    selector: '#username'
+    value: '{TEST_USER}'
+  - type: fill
+    selector: '#password'
+    value: '{TEST_PASSWORD}'
+  - type: click
+    selector: '#login-button'
+  - type: wait_for_navigation
+  - type: validate_login
+- name: Ometre Formació GAF (No GICAR)
+  match_logic: OR
+  match_conditions:
+  - type: url_contains
+    value: https://aplicacions.gestioeducativa.gencat.cat/ords/pls/e13_formacio_gaf/
+  actions:
+  - type: skip
+    message: Aquesta aplicació utilitza una identificació pròpia (no GICAR).
